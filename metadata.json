@@ -1,0 +1,6 @@
+{
+  "name": "OJT Logbook",
+  "description": "Offline-ready phone-first Daily Time Record (DTR) and Daily Activity Report (DAR) logbook with Word template export and Google Drive sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --font-display: 'Baloo 2', ui-rounded, system-ui, sans-serif;
+    --font-sans: 'Nunito', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+    --color-primary: #3D9BFF;
+    --color-success: #4CD07D;
+    --color-warning: #FFD23F;
+    --color-danger: #FF5A5F;
+    --color-accent: #FF8A3D;
+
+    --color-surface: #FFFFFF;
+    --color-bg: #EEF5FF;
+    --color-text-primary: #14183A;
+    --color-text-secondary: #5A6080;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --color-primary: #6BB4FF;
+    --color-success: #6FE09A;
+    --color-warning: #FFE07A;
+    --color-danger: #FF8084;
+    --color-accent: #FF8A3D;
+
+    --color-surface: #262C52;
+    --color-bg: #1E2446;
+    --color-text-primary: #F4F6FF;
+    --color-text-secondary: #B5BAD6;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Elevation Tokens */
+.shadow-e1 {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.shadow-e2 {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.shadow-e3 {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+/* Signature 10-degree slanted section header with 3px white outline */
+.slanted-panel {
+  transform: skewX(-10deg);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 4px 12px rgba(20, 24, 58, 0.14);
+}
+
+.slanted-panel-inner {
+  transform: skewX(10deg);
+}
+
+/* Atmospheric Background Animations */
+@keyframes driftCloudSlow {
+  0% {
+    transform: translateX(-12%);
+  }
+  50% {
+    transform: translateX(12%);
+  }
+  100% {
+    transform: translateX(-12%);
+  }
+}
+
+@keyframes twinkleStar {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.12);
+  }
+}
+
+.animate-cloud-slow {
+  animation: driftCloudSlow 36s ease-in-out infinite;
+}
+
+.animate-cloud-slower {
+  animation: driftCloudSlow 52s ease-in-out infinite reverse;
+}
+
+.animate-star {
+  animation: twinkleStar 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cloud-slow,
+  .animate-cloud-slower,
+  .animate-star {
+    animation: none !important;
+  }
+}
+
+.reduce-motion .animate-cloud-slow,
+.reduce-motion .animate-cloud-slower,
+.reduce-motion .animate-star {
+  animation: none !important;
+}
+
+/* Official Google Sign-In Material Button Styling */
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #ffffff;
+  background-image: none;
+  border: 2px solid #cbd5e1;
+  border-radius: 9999px;
+  box-sizing: border-box;
+  color: #14183A;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  min-height: 48px;
+  letter-spacing: 0.01em;
+  outline: none;
+  overflow: hidden;
+  padding: 0 20px;
+  position: relative;
+  text-align: center;
+  transition: transform 120ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms ease, box-shadow 150ms ease;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.dark .gsi-material-button {
+  background-color: #1E2446;
+  border-color: #3D467A;
+  color: #F4F6FF;
+}
+
+.gsi-material-button:hover:not(:disabled) {
+  background-color: #f8fafc;
+  box-shadow: 0 4px 12px rgba(20, 24, 58, 0.1);
+}
+
+.dark .gsi-material-button:hover:not(:disabled) {
+  background-color: #2D3563;
+}
+
+.gsi-material-button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.gsi-material-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.gsi-material-button-content-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.gsi-material-button-icon {
+  height: 18px;
+  width: 18px;
+  min-width: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
